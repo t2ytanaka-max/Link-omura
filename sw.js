@@ -1,4 +1,4 @@
-const CACHE_NAME = 'link-omura-pwa-v46';
+const CACHE_NAME = 'link-omura-pwa-v50';
 const ASSETS_TO_CACHE = [
   './index.html',
   './manifest.json',
@@ -41,7 +41,7 @@ self.addEventListener('fetch', event => {
   }
 
   event.respondWith(
-    caches.match(event.request)
+    caches.match(event.request, { ignoreSearch: true })
       .then(cachedResponse => {
         if (cachedResponse) {
           return cachedResponse;

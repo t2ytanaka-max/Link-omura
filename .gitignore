@@ -1,0 +1,8 @@
+# ローカル用・本番反映ツール（GitHubにはアップロードしない）
+本番反映.bat
+deploy.ps1
+
+# OS・エディタの一時ファイル
+Thumbs.db
+Desktop.ini
+.DS_Store

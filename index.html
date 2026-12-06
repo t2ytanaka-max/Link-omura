@@ -873,6 +873,217 @@
         opacity: 0.5;
         pointer-events: none;
       }
+
+      /* ----------------------------------------------------
+         4. 多言語救命カード（試作）用スタイル
+         ---------------------------------------------------- */
+      .category-tabs {
+        gap: 4px;
+      }
+      .tab-btn {
+        padding: 8px 4px;
+        font-size: 0.78rem;
+        gap: 3px;
+        white-space: nowrap;
+      }
+      #tab-cpr.active {
+        background: linear-gradient(135deg, #D32F2F, #E91E63);
+        color: #FFFFFF;
+      }
+
+      .foreigner-question-bubble {
+        position: relative;
+        cursor: pointer;
+      }
+      .foreigner-speak-hint {
+        position: absolute;
+        bottom: 6px;
+        right: 10px;
+        font-size: 0.75rem;
+        opacity: 0.75;
+        pointer-events: none;
+      }
+      .foreigner-question-bubble.cpr-danger {
+        background: linear-gradient(135deg, #B71C1C, #7F0000);
+        border: 3px solid var(--color-warning);
+        animation: cprDangerFlash 0.9s infinite alternate;
+      }
+      @keyframes cprDangerFlash {
+        0% { box-shadow: 0 0 8px rgba(253, 216, 53, 0.5); }
+        100% { box-shadow: 0 0 18px rgba(253, 216, 53, 0.95); }
+      }
+
+      .answer-grid.cpr-aed-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 6px;
+      }
+      .answer-btn.cpr-aed-btn {
+        height: 70px;
+        font-size: 0.95rem;
+        padding: 6px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #263238, #1C262B);
+        border: 1.5px solid rgba(255, 255, 255, 0.25);
+        line-height: 1.2;
+      }
+      .answer-btn.cpr-aed-btn.step-shock {
+        background: linear-gradient(135deg, #C62828, #8E0000);
+      }
+      .answer-btn.cpr-aed-btn.active-step {
+        border: 3px solid var(--color-warning);
+        box-shadow: 0 0 10px rgba(253, 216, 53, 0.6);
+      }
+
+      .question-grid.cpr-mode {
+        max-height: 66px;
+        flex: 0 0 auto;
+        overflow: hidden;
+      }
+
+      .cpr-tools-panel {
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        background-color: #151515;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 8px;
+        padding: 6px 10px;
+        margin-bottom: 6px;
+        min-height: 46px;
+      }
+      .cpr-tools-panel.visible {
+        display: flex;
+      }
+      .metronome-btn {
+        background: linear-gradient(135deg, #43A047, #2E7D32);
+        color: #FFFFFF;
+        border: none;
+        border-radius: 8px;
+        padding: 7px 12px;
+        font-size: 0.85rem;
+        font-weight: 900;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .metronome-btn.running {
+        background: linear-gradient(135deg, #E53935, #B71C1C);
+      }
+      .metronome-lamp {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background-color: #444444;
+        border: 2px solid rgba(255, 255, 255, 0.25);
+        flex-shrink: 0;
+        transition: background-color 0.05s, transform 0.05s;
+      }
+      .metronome-lamp.beat {
+        background-color: var(--color-warning);
+        box-shadow: 0 0 12px var(--color-warning);
+        transform: scale(1.2);
+      }
+      .metronome-info {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.78rem;
+        font-weight: bold;
+        color: #FFFFFF;
+        flex: 1;
+        justify-content: flex-end;
+      }
+      .metronome-count-badge {
+        background-color: #000000;
+        border: 1px solid var(--color-warning);
+        color: var(--color-warning);
+        border-radius: 6px;
+        padding: 2px 8px;
+        font-size: 0.85rem;
+        font-weight: 900;
+        min-width: 48px;
+        text-align: center;
+      }
+
+      .cpr-status-bar {
+        display: none;
+        background-color: #000000;
+        border-radius: 8px;
+        padding: 8px 10px;
+        min-height: 52px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        border-left: 5px solid #E91E63;
+      }
+      .cpr-status-bar.visible {
+        display: flex;
+      }
+      .cpr-status-summary {
+        font-size: 0.82rem;
+        font-weight: 900;
+        color: var(--color-warning);
+        flex: 1;
+        line-height: 1.25;
+      }
+
+      .cpr-119-section {
+        background-color: #000000;
+        border-radius: 10px;
+        padding: 10px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .cpr-119-step-title {
+        font-size: 1rem;
+        font-weight: 900;
+        color: var(--color-warning);
+        margin-bottom: 4px;
+      }
+      .cpr-119-step-desc {
+        font-size: 0.85rem;
+        color: #FFFFFF;
+        line-height: 1.35;
+      }
+      .cpr-check-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        margin-top: 6px;
+      }
+      .cpr-check-label {
+        font-size: 0.85rem;
+        font-weight: bold;
+        color: var(--color-text-muted);
+        white-space: nowrap;
+      }
+      .cpr-check-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        justify-content: flex-end;
+      }
+      .cpr-check-btn {
+        background-color: #2B2B2B;
+        color: #DDDDDD;
+        border: 1.5px solid rgba(255, 255, 255, 0.2);
+        border-radius: 8px;
+        padding: 6px 10px;
+        font-size: 0.8rem;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .cpr-check-btn.active-ok {
+        background-color: var(--color-safe);
+        color: #FFFFFF;
+        border-color: #FFFFFF;
+      }
+      .cpr-check-btn.active-ng {
+        background-color: var(--color-primary);
+        color: #FFFFFF;
+        border-color: var(--color-warning);
+      }
     </style>
 </head>
 <body>
@@ -1259,10 +1470,11 @@
 
       <div class="foreigner-display">
         <!-- 翻訳された質問表示 -->
-        <div class="foreigner-question-bubble">
+        <div class="foreigner-question-bubble" onclick="replayCurrentSpeech()">
           <div class="foreigner-question-text" id="foreign-question-text">
             Are you injured?
           </div>
+          <span class="foreigner-speak-hint">🔊</span>
         </div>
 
         <!-- 回答指差しボタン -->
@@ -1288,12 +1500,13 @@
 
       <!-- 新設：カテゴリ切り替えタブ -->
       <div class="category-tabs">
-        <button class="tab-btn active" id="tab-fire" onclick="switchCategory('fire')">🚒 緊急（生命の危機）</button>
-        <button class="tab-btn" id="tab-admin" onclick="switchCategory('admin')">🏫 避難所・避難生活</button>
+        <button class="tab-btn active" id="tab-fire" onclick="switchCategory('fire')">🚒 緊急</button>
+        <button class="tab-btn" id="tab-admin" onclick="switchCategory('admin')">🏫 避難所</button>
+        <button class="tab-btn" id="tab-cpr" onclick="switchCategory('cpr')">❤️ 救命(試作)</button>
       </div>
 
       <!-- 質問選択カード (消防・救急カテゴリ) -->
-      <div class="question-grid">
+      <div class="question-grid" id="question-grid">
         <div class="question-card active" id="q-card-0" onclick="selectQuestion(0)" data-category="fire" style="display: flex;">
           <!-- ケガ（救急・十字） -->
           <svg viewBox="0 0 100 100">
@@ -1384,12 +1597,61 @@
           </svg>
           <span>避難登録</span>
         </div>
+
+        <!-- 質問選択カード (救命カード 試作カテゴリ) -->
+        <div class="question-card" id="q-card-cpr-0" onclick="selectCprCard(0)" data-category="cpr">
+          <!-- 意識・呼吸確認（反応・呼びかけ） -->
+          <svg viewBox="0 0 100 100">
+            <rect x="10" y="10" width="80" height="80" rx="15" fill="#D32F2F"/>
+            <circle cx="42" cy="36" r="11" fill="#FFF"/>
+            <path d="M24 72 c0-13 10-18 18-18 s18 5 18 18" fill="#FFF"/>
+            <path d="M62 30 q12 8 0 16 M71 25 q16 13 0 26" stroke="#FDD835" stroke-width="6" stroke-linecap="round" fill="none"/>
+          </svg>
+          <span>意識・呼吸確認</span>
+        </div>
+        <div class="question-card" id="q-card-cpr-1" onclick="selectCprCard(1)" data-category="cpr">
+          <!-- 119番通報補助（受話器＋119） -->
+          <svg viewBox="0 0 100 100">
+            <rect x="10" y="10" width="80" height="80" rx="15" fill="#FF6F00"/>
+            <path d="M30 28 c-5 6 -6 16 4 30 c10 14 20 17 28 14 l7-7 c2-2 2-6-1-8 l-8-5 c-3-2-6-1-8 1 l-3 3 c-5-3-9-8-12-13 l3-3 c2-2 3-5 1-8 l-5-8 c-2-3-6-3-8-1 Z" fill="#FFF"/>
+            <text x="64" y="42" font-size="19" font-weight="900" fill="#FDD835" text-anchor="middle">119</text>
+          </svg>
+          <span>119番通報補助</span>
+        </div>
+        <div class="question-card" id="q-card-cpr-2" onclick="selectCprCard(2)" data-category="cpr">
+          <!-- AED手順（ハート＋稲妻） -->
+          <svg viewBox="0 0 100 100">
+            <rect x="10" y="10" width="80" height="80" rx="15" fill="#E91E63"/>
+            <path d="M20 42 C20 26, 44 26, 50 38 C56 26, 80 26, 80 42 C80 62, 50 80, 50 80 C50 80, 20 62, 20 42 Z" fill="#FFF"/>
+            <polygon points="53,30 42,50 51,50 46,68 60,46 50,46" fill="#E91E63"/>
+          </svg>
+          <span>AED手順</span>
+        </div>
       </div>
       <!-- 新設：選択中の質問日本語表示エリア -->
       <div id="selected-question-jp-box" class="selected-question-jp-box"></div>
 
+      <!-- 救命用：胸骨圧迫テンポガイド（110回/分） -->
+      <div id="cpr-tools-panel" class="cpr-tools-panel">
+        <button class="metronome-btn" id="metronome-toggle-btn" onclick="toggleMetronome()">▶ 圧迫テンポ開始</button>
+        <div class="metronome-lamp" id="metronome-lamp"></div>
+        <div class="metronome-info">
+          <span>110回/分・深さ5cm</span>
+          <span class="metronome-count-badge"><span id="metronome-count">0</span>回</span>
+        </div>
+      </div>
+
+      <!-- 救命用ステータス・操作バー -->
+      <div class="cpr-status-bar" id="cpr-status-bar">
+        <div class="cpr-status-summary" id="cpr-status-summary">意識:未確認 / 呼吸:未確認</div>
+        <div class="action-btn-group">
+          <button class="reset-btn" style="background-color: #1976D2;" onclick="replayCurrentSpeech()">🔊 読上</button>
+          <button class="reset-btn" style="background-color: var(--color-primary);" onclick="showCpr119Modal()">📋 119メモ</button>
+        </div>
+      </div>
+
       <!-- 応答ログ表示 -->
-      <div class="response-log-box">
+      <div class="response-log-box" id="normal-response-log-box">
         <span class="response-log-label">相手の回答:</span>
         <div class="response-log-content" id="response-display">未回答</div>
         <div class="action-btn-group">
@@ -1399,6 +1661,59 @@
       </div>
     </section>
 
+  </div>
+
+  <!-- 4. 119番通報時の「伝えることチェック」モーダル -->
+  <div id="cpr-119-modal" class="history-modal hidden">
+    <div class="modal-content">
+      <h2>🚑 119番通報 伝えることチェック</h2>
+      <div id="cpr-119-country" style="display: flex; align-items: center; gap: 12px; background-color: #000; padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15);"></div>
+
+      <div class="cpr-119-section">
+        <div class="cpr-119-step-title">① 「救急です」と伝える</div>
+        <div class="cpr-119-step-desc">落ち着いて「救急車をお願いします」と伝えます。</div>
+      </div>
+
+      <div class="cpr-119-section">
+        <div class="cpr-119-step-title">② 住所・場所・目印を伝える</div>
+        <div class="cpr-119-step-desc">大村市〇〇町、建物名や近くの目標物（交差点・店舗など）を伝えます。</div>
+      </div>
+
+      <div class="cpr-119-section">
+        <div class="cpr-119-step-title">③ 傷病者の状態（タップで切替）</div>
+        <div class="cpr-check-row">
+          <span class="cpr-check-label">意識：</span>
+          <div class="cpr-check-group">
+            <button class="cpr-check-btn" id="cpr-btn-con-ok" onclick="setCprField('consciousness', 'あり')">あり</button>
+            <button class="cpr-check-btn" id="cpr-btn-con-ng" onclick="setCprField('consciousness', 'なし')">なし</button>
+            <button class="cpr-check-btn" id="cpr-btn-con-un" onclick="setCprField('consciousness', '未確認')">未確認</button>
+          </div>
+        </div>
+        <div class="cpr-check-row">
+          <span class="cpr-check-label">呼吸：</span>
+          <div class="cpr-check-group">
+            <button class="cpr-check-btn" id="cpr-btn-bre-ok" onclick="setCprField('breathing', '普段通り')">普段通り</button>
+            <button class="cpr-check-btn" id="cpr-btn-bre-ng" onclick="setCprField('breathing', 'なし・異常')">なし・異常</button>
+            <button class="cpr-check-btn" id="cpr-btn-bre-un" onclick="setCprField('breathing', '未確認')">未確認</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cpr-119-section">
+        <div class="cpr-119-step-title">④ 協力・処置の状況（タップで切替）</div>
+        <div class="cpr-check-group" style="justify-content: flex-start; margin-top: 6px;">
+          <button class="cpr-check-btn" id="cpr-flag-119" onclick="toggleCprFlag('called119')">119番要請済</button>
+          <button class="cpr-check-btn" id="cpr-flag-aed" onclick="toggleCprFlag('calledAed')">AED手配済</button>
+          <button class="cpr-check-btn" id="cpr-flag-cpr" onclick="toggleCprFlag('doingCpr')">胸骨圧迫中</button>
+          <button class="cpr-check-btn" id="cpr-flag-pad" onclick="toggleCprFlag('aedAttached')">AED装着済</button>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 8px;">
+        <button class="modal-close-btn" style="background-color: #444; flex: 1;" onclick="resetCprState()">リセット</button>
+        <button class="modal-close-btn" style="flex: 2;" onclick="closeCpr119Modal()">閉じる</button>
+      </div>
+    </div>
   </div>
 
   <!-- 3. 回答履歴モーダル -->
@@ -1422,7 +1737,7 @@
   <script>
     // PWA強制キャッシュクリアロジック (v20)
     (function() {
-      const CURRENT_VERSION = 'link-omura-pwa-v46';
+      const CURRENT_VERSION = 'link-omura-pwa-v50';
       if (localStorage.getItem('app_pwa_version') !== CURRENT_VERSION) {
         if ('serviceWorker' in navigator) {
           navigator.serviceWorker.getRegistrations().then(registrations => {
@@ -4334,6 +4649,16 @@
     let isDetailMode = false; // 詳細症状選択モードフラグ
     let selectedSymptoms = [];
       selectedDiseases = [];
+    let currentCprCardIndex = 0; // 0: 意識・呼吸確認, 1: 119番通報補助, 2: AED手順
+    let currentAedStep = 0;      // 0: 電源ON, 1: パッド貼付, 2: 離れて！, 3: 胸骨圧迫
+    let cprState = {
+      consciousness: '未確認',
+      breathing: '未確認',
+      called119: false,
+      calledAed: false,
+      doingCpr: false,
+      aedAttached: false
+    };
        // 複数選択された症状の一時保管
 
     // 初期化
@@ -4359,6 +4684,12 @@
 
     // 画面レンダリング
     function renderApp() {
+      if (currentCategory === 'cpr') {
+        renderCprMode();
+        return;
+      }
+      const qBubble = document.querySelector('.foreigner-question-bubble');
+      if (qBubble) qBubble.classList.remove('cpr-danger');
       const data = disasterData[currentQuestionIndex];
       const translation = data.translations[currentLanguage];
       const qTextElement = document.getElementById('foreign-question-text');
@@ -4530,6 +4861,15 @@
       // タブボタンのアクティブ状態切り替え
       document.getElementById('tab-fire').classList.toggle('active', category === 'fire');
       document.getElementById('tab-admin').classList.toggle('active', category === 'admin');
+      document.getElementById('tab-cpr').classList.toggle('active', category === 'cpr');
+      const qGrid = document.getElementById('question-grid');
+      const cprPanel = document.getElementById('cpr-tools-panel');
+      const cprStatusBar = document.getElementById('cpr-status-bar');
+      const normalLogBox = document.getElementById('normal-response-log-box');
+      if (qGrid) qGrid.classList.toggle('cpr-mode', category === 'cpr');
+      if (cprPanel) cprPanel.classList.toggle('visible', category === 'cpr');
+      if (cprStatusBar) cprStatusBar.classList.toggle('visible', category === 'cpr');
+      if (normalLogBox) normalLogBox.style.display = category === 'cpr' ? 'none' : 'flex';
 
       // 質問カードの表示切り替え
       const cards = document.querySelectorAll('.question-card');
@@ -4542,6 +4882,11 @@
       });
 
       // カテゴリ切替後、そのカテゴリの最初の質問を自動選択する（消音）
+      if (category === 'cpr') {
+        selectCprCard(currentCprCardIndex, true);
+        return;
+      }
+      stopMetronome();
       const firstQuestionIndex = category === 'fire' ? 0 : 3;
       selectQuestion(firstQuestionIndex, true);
     }
@@ -4557,6 +4902,7 @@
     // 言語選択画面（起動画面）を表示する
     function showWelcomeScreen() {
       triggerFeedback();
+      stopMetronome();
       document.getElementById('welcome-screen').classList.remove('hidden');
     }
 
@@ -4907,6 +5253,627 @@
       }
       
       synth.speak(utterance);
+    }
+  </script>
+
+  <!-- 多言語救命カード（試作）ロジック ＆ 全24ヶ国語データ -->
+  <script>
+    const CPR_LANG_CODE_MAP = {
+      'vi': 'vi-VN', 'id': 'id-ID', 'zh': 'zh-CN', 'my': 'my-MM',
+      'ko': 'ko-KR', 'ne': 'ne-NP', 'tl': 'tl-PH', 'en': 'en-US',
+      'zh-tw': 'zh-TW', 'th': 'th-TH', 'km': 'km-KH', 'hi': 'hi-IN',
+      'si': 'si-LK', 'bn': 'bn-BD', 'ur': 'ur-PK', 'pt-br': 'pt-BR',
+      'mn': 'mn-MN', 'ru': 'ru-RU', 'uk': 'uk-UA', 'de': 'de-DE',
+      'fr': 'fr-FR', 'it': 'it-IT', 'nl': 'nl-NL', 'ja': 'ja-JP'
+    };
+
+    const cprJpGuides = {
+      card0: '確認: 肩をたたいて「大丈夫ですか？」と呼びかけ、10秒以内で普段通りの呼吸か確認',
+      card0Emergency: '🚨 反応なし・呼吸なし → 119番通報・AED手配・ただちに胸骨圧迫を開始！',
+      card1: '通報補助: 周囲の人に指差しで「119番通報」と「AED手配」を依頼してください',
+      aedSteps: [
+        'AED①電源: フタを開けるか電源ボタンを押し、音声案内に従う',
+        'AED②パッド: 右胸の上と左わき腹の下に素肌に貼る（濡れていれば拭く）',
+        'AED③ショック: 誰も体・衣類に触れていないか確認し「離れて！」と声かけ',
+        'AED④胸骨圧迫: 胸の真ん中を強く(約5cm)・速く(100〜120回/分)・絶え間なく押す'
+      ]
+    };
+
+    const cprData = {
+      "vi": {
+        card0: { main: "Bạn có sao không?\nKiểm tra ý thức và nhịp thở.", btnOk: "Tỉnh táo・Thở bình thường", btnOkSub: "OK ⚪", btnNg: "Bất tỉnh・Không thở", btnNgSub: "KHẨN CẤP ❗" },
+        card1: { main: "KHẨN CẤP!\nHãy gọi 119 và mang máy AED đến đây!", btn119: "Gọi 119 (Xe cấp cứu)", btnAed: "Mang máy AED đến", speak119: "Hãy gọi xe cấp cứu. Số điện thoại là 119.", speakAed: "Hãy mang máy khử rung tim AED đến đây ngay." },
+        card2: { steps: [
+          { label: "① Bật nguồn AED", speak: "Bật nguồn máy AED và làm theo hướng dẫn bằng giọng nói." },
+          { label: "② Dán miếng điện cực", speak: "Cởi áo phần ngực và dán chặt hai miếng điện cực lên da trần." },
+          { label: "③ Tránh xa! (Sốc điện)", speak: "Nguy hiểm! Mọi người tránh xa cơ thể nạn nhân! Chuẩn bị sốc điện!" },
+          { label: "④ Ép tim (Hồi sức)", speak: "Ấn mạnh, nhanh và liên tục vào giữa ngực theo nhịp." }
+        ]}
+      },
+      "id": {
+        card0: { main: "Apakah Anda baik-baik saja?\nMemeriksa kesadaran dan napas.", btnOk: "Sadar・Napas normal", btnOkSub: "OK ⚪", btnNg: "Tidak sadar・Tidak bernapas", btnNgSub: "DARURAT ❗" },
+        card1: { main: "DARURAT!\nTolong telepon 119 dan bawa AED ke sini!", btn119: "Telepon 119 (Ambulans)", btnAed: "Bawakan AED", speak119: "Tolong panggil ambulans. Nomornya 119.", speakAed: "Tolong bawakan alat AED ke sini segera." },
+        card2: { steps: [
+          { label: "① Nyalakan AED", speak: "Nyalakan AED dan ikuti panduan suara." },
+          { label: "② Tempelkan bantalan", speak: "Buka pakaian dada dan tempelkan bantalan langsung pada kulit." },
+          { label: "③ Menjauh! (Kejut listrik)", speak: "Bahaya! Menjauh dari tubuh korban! Akan diberikan kejut listrik!" },
+          { label: "④ Kompresi dada", speak: "Tekan bagian tengah dada dengan kuat, cepat, dan terus-menerus." }
+        ]}
+      },
+      "zh": {
+        card0: { main: "你没事吧？喂！\n正在确认意识和呼吸。", btnOk: "有意识・呼吸正常", btnOkSub: "OK ⚪", btnNg: "无意识・无呼吸", btnNgSub: "紧急 ❗" },
+        card1: { main: "紧急情况！\n请拨打119并拿来AED除颤器！", btn119: "请拨打119（救护车）", btnAed: "请拿来AED", speak119: "请呼叫救护车。电话号码是119。", speakAed: "请马上把AED除颤器拿过来。" },
+        card2: { steps: [
+          { label: "① 打开AED电源", speak: "打开AED电源，并按照语音提示操作。" },
+          { label: "② 贴上电极片", speak: "解开胸部衣物，将电极片紧贴在裸露皮肤上。" },
+          { label: "③ 请离开！（电击）", speak: "危险！请远离伤者身体！即将进行电击！" },
+          { label: "④ 胸外按压", speak: "请在胸部中央用力、快速、不间断地按压。" }
+        ]}
+      },
+      "my": {
+        card0: { main: "အဆင်ပြေရဲ့လား?\nသတိနှင့် အသက်ရှူခြင်းကို စစ်ဆေးနေပါသည်။", btnOk: "သတိရှိ・ပုံမှန်အသက်ရှူ", btnOkSub: "OK ⚪", btnNg: "သတိမရှိ・အသက်မရှူ", btnNgSub: "အရေးပေါ် ❗" },
+        card1: { main: "အရေးပေါ်အခြေအနေ!\n119 ကို ဖုန်းဆက်ပြီး AED ယူလာပေးပါ!", btn119: "119 ဖုန်းဆက်ပါ (လူနာတင်ကား)", btnAed: "AED ယူလာပေးပါ", speak119: "လူနာတင်ကား ခေါ်ပေးပါ။ ဖုန်းနံပါတ်က 119 ပါ။", speakAed: "AED စက်ကို မြန်မြန် ယူလာပေးပါ။" },
+        card2: { steps: [
+          { label: "① AED ပါဝါဖွင့်ပါ", speak: "AED ပါဝါကိုဖွင့်ပြီး အသံညွှန်ကြားချက်အတိုင်း လိုက်နာပါ။" },
+          { label: "② Pads ကပ်ပါ", speak: "ရင်ဘတ်အင်္ကျီကိုချွတ်ပြီး အသားပေါ်တွင် Pads ကို သေချာကပ်ပါ။" },
+          { label: "③ ဝေးဝေးနေပါ! (လျှပ်စစ်ရှော့)", speak: "အန္တရာယ်ရှိသည်! လူနာနှင့် ဝေးဝေးနေပါ! လျှပ်စစ်ရှော့ပေးပါမည်!" },
+          { label: "④ ရင်ဘတ်ဖိနှိပ်ပါ", speak: "ရင်ဘတ်အလယ်ကို ပြင်းပြင်း၊ မြန်မြန်နှင့် ဆက်တိုက် ဖိနှိပ်ပေးပါ။" }
+        ]}
+      },
+      "ko": {
+        card0: { main: "괜찮으세요? 여보세요!\n의식과 호흡을 확인합니다.", btnOk: "의식 있음・정상 호흡", btnOkSub: "OK ⚪", btnNg: "반응 없음・호흡 없음", btnNgSub: "응급 ❗" },
+        card1: { main: "응급 상황입니다!\n119에 신고하고 AED를 가져와 주세요!", btn119: "119 신고 (구급차)", btnAed: "AED 가져오기", speak119: "구급차를 불러 주세요. 전화번호는 119번입니다.", speakAed: "AED 자동심장충격기를 빨리 가져와 주세요." },
+        card2: { steps: [
+          { label: "① 전원 켜기", speak: "AED 전원을 켜고 음성 안내에 따라 주세요." },
+          { label: "② 패드 부착", speak: "가슴 옷을 벗기고 맨살에 패드를 단단히 붙여 주세요." },
+          { label: "③ 떨어지세요! (충격)", speak: "위험합니다! 환자 몸에서 떨어지세요! 전기 충격을 실시합니다!" },
+          { label: "④ 가슴 압박", speak: "가슴 중앙을 강하고 빠르게 끊임없이 눌러 주세요." }
+        ]}
+      },
+      "ne": {
+        card0: { main: "तपाईं ठीक हुनुहुन्छ?\nहोस र श्वासप्रश्वास जाँच गर्दैछु।", btnOk: "होसमा छ・सामान्य श्वास", btnOkSub: "OK ⚪", btnNg: "होस छैन・श्वास छैन", btnNgSub: "आपतकालीन ❗" },
+        card1: { main: "आपतकालीन अवस्था!\nकृपया 119 मा फोन गर्नुहोस् र AED ल्याउनुहोस्!", btn119: "119 मा फोन गर्नुहोस् (एम्बुलेन्स)", btnAed: "AED ल्याउनुहोस्", speak119: "कृपया एम्बुलेन्स बोलाउनुहोस्। फोन नम्बर 119 हो।", speakAed: "कृपया तुरुन्तै AED मेसिन ल्याउनुहोस्।" },
+        card2: { steps: [
+          { label: "① AED अन गर्नुहोस्", speak: "AED को पावर अन गर्नुहोस् र आवाजको निर्देशन पालना गर्नुहोस्।" },
+          { label: "② प्याड टाँस्नुहोस्", speak: "छातीको लुगा खोलेर खाली छालामा प्याड राम्ररी टाँस्नुहोस्।" },
+          { label: "③ टाढा हट्नुहोस्! (शक)", speak: "खतरा! शरीरबाट टाढा हट्नुहोस्! बिजुलीको झट्का दिइँदैछ!" },
+          { label: "④ छाती थिच्नुहोस्", speak: "छातीको बीचमा बलियो, छिटो र नरोकिई थिचिरहनुहोस्।" }
+        ]}
+      },
+      "tl": {
+        card0: { main: "Ayos ka lang ba?\nSinusuri ang malay at paghinga.", btnOk: "May malay・Normal na paghinga", btnOkSub: "OK ⚪", btnNg: "Walang malay・Hindi humihinga", btnNgSub: "EMERHENSIYA ❗" },
+        card1: { main: "EMERHENSIYA!\nTumawag sa 119 at dalhin ang AED dito!", btn119: "Tumawag sa 119 (Ambulansya)", btnAed: "Dalhin ang AED", speak119: "Mangyaring tumawag ng ambulansya. Ang numero ay 119.", speakAed: "Mangyaring dalhin agad ang AED dito." },
+        card2: { steps: [
+          { label: "① I-on ang AED", speak: "Buksan ang AED at sundin ang mga tagubilin sa boses." },
+          { label: "② Idikit ang mga pad", speak: "Hubarin ang damit sa dibdib at idikit ang mga pad sa balat." },
+          { label: "③ Lumayo! (Shock)", speak: "Panganib! Lumayo sa katawan ng pasyente! Magbibigay ng electric shock!" },
+          { label: "④ Pagdiin sa dibdib", speak: "Diinan nang malakas, mabilis, at tuloy-tuloy ang gitna ng dibdib." }
+        ]}
+      },
+      "en": {
+        card0: { main: "Are you okay?\nChecking consciousness and breathing.", btnOk: "Conscious・Normal breathing", btnOkSub: "OK ⚪", btnNg: "Unresponsive・Not breathing", btnNgSub: "EMERGENCY ❗" },
+        card1: { main: "EMERGENCY!\nPlease call 119 and bring an AED!", btn119: "Call 119 (Ambulance)", btnAed: "Bring an AED", speak119: "Please call an ambulance. The emergency number is 119.", speakAed: "Please bring an AED defibrillator right away." },
+        card2: { steps: [
+          { label: "① Turn ON AED", speak: "Turn on the AED and follow the voice prompts." },
+          { label: "② Attach Pads", speak: "Expose the bare chest and attach the pads firmly." },
+          { label: "③ Stand Clear! (Shock)", speak: "Danger! Everybody stand clear! Delivering shock!" },
+          { label: "④ Chest Compressions", speak: "Push hard and fast in the center of the chest continuously." }
+        ]}
+      },
+      "zh-tw": {
+        card0: { main: "你還好嗎？喂！\n正在確認意識與呼吸。", btnOk: "有意識・呼吸正常", btnOkSub: "OK ⚪", btnNg: "無意識・無呼吸", btnNgSub: "緊急 ❗" },
+        card1: { main: "緊急情況！\n請撥打119並拿來AED！", btn119: "請撥打119（救護車）", btnAed: "請拿來AED", speak119: "請呼叫救護車。電話號碼是119。", speakAed: "請馬上把AED電擊器拿過來。" },
+        card2: { steps: [
+          { label: "① 開啟AED電源", speak: "開啟AED電源，並依照語音指示操作。" },
+          { label: "② 貼上電擊貼片", speak: "解開胸部衣物，將貼片緊貼在裸露皮膚上。" },
+          { label: "③ 請離開！（電擊）", speak: "危險！請遠離患者身體！即將進行電擊！" },
+          { label: "④ 胸部按壓", speak: "請在胸部中央用力、快速、持續不斷地按壓。" }
+        ]}
+      },
+      "th": {
+        card0: { main: "คุณเป็นอย่างไรบ้าง?\nกำลังตรวจสอบสติและการหายใจ", btnOk: "มีสติ・หายใจปกติ", btnOkSub: "OK ⚪", btnNg: "หมดสติ・ไม่หายใจ", btnNgSub: "ฉุกเฉิน ❗" },
+        card1: { main: "เหตุฉุกเฉิน!\nกรุณาโทร 119 และนำเครื่อง AED มาที่นี่!", btn119: "โทร 119 (รถพยาบาล)", btnAed: "นำเครื่อง AED มา", speak119: "กรุณาเรียกรถพยาบาล หมายเลขโทรศัพท์คือ 119", speakAed: "กรุณานำเครื่อง AED มาที่นี่โดยด่วน" },
+        card2: { steps: [
+          { label: "① เปิดเครื่อง AED", speak: "เปิดเครื่อง AED และปฏิบัติตามคำแนะนำเสียง" },
+          { label: "② แปะแผ่นนำไฟฟ้า", speak: "ถอดเสื้อบริเวณหน้าอกและแปะแผ่นนำไฟฟ้าบนผิวหนังโดยตรง" },
+          { label: "③ ถอยห่าง! (ช็อกไฟฟ้า)", speak: "อันตราย! ทุกคนถอยห่างจากตัวผู้ป่วย! กำลังจะช็อกไฟฟ้า!" },
+          { label: "④ กดหน้าอก", speak: "กดกึ่งกลางหน้าอกให้แรง เร็ว และต่อเนื่อง" }
+        ]}
+      },
+      "km": {
+        card0: { main: "តើអ្នកសុខសប្បាយទេ?\nកំពុងពិនិត្យស្មារតី និងការដកដង្ហើម។", btnOk: "ដឹងខ្លួន・ដកដង្ហើមធម្មតា", btnOkSub: "OK ⚪", btnNg: "សន្លប់・មិនដកដង្ហើម", btnNgSub: "អាសន្ន ❗" },
+        card1: { main: "អាសន្ន!\nសូមទូរស័ព្ទទៅ 119 និងយកម៉ាស៊ីន AED មក!", btn119: "ទូរស័ព្ទ 119 (ឡានពេទ្យ)", btnAed: "យកម៉ាស៊ីន AED មក", speak119: "សូមហៅឡានពេទ្យ។ លេខទូរស័ព្ទគឺ 119។", speakAed: "សូមប្រញាប់យកម៉ាស៊ីន AED មកទីនេះ។" },
+        card2: { steps: [
+          { label: "① បើកម៉ាស៊ីន AED", speak: "បើកម៉ាស៊ីន AED ហើយធ្វើតាមការណែនាំជាសំឡេង។" },
+          { label: "② បិទបន្ទះអគ្គិសនី", speak: "ដោះអាវត្រង់ទ្រូង រួចបិទបន្ទះឱ្យជាប់លើស្បែកទទេ។" },
+          { label: "③ ថយចេញ! (ឆក់អគ្គិសនី)", speak: "គ្រោះថ្នាក់! សូមថយចេញពីខ្លួនអ្នកជំងឺ! នឹងធ្វើការឆក់អគ្គិសនី!" },
+          { label: "④ សង្កត់ដើមទ្រូង", speak: "សង្កត់កណ្តាលដើមទ្រូងឱ្យខ្លាំង លឿន និងជាប់ជានិច្ច។" }
+        ]}
+      },
+      "hi": {
+        card0: { main: "क्या आप ठीक हैं?\nहोश और सांस की जांच की जा रही है।", btnOk: "होश में・सामान्य सांस", btnOkSub: "OK ⚪", btnNg: "बेहोश・सांस नहीं चल रही", btnNgSub: "आपातकाल ❗" },
+        card1: { main: "आपातकाल!\nकृपया 119 पर कॉल करें और AED लाएं!", btn119: "119 पर कॉल करें (एम्बुलेंस)", btnAed: "AED लेकर आएं", speak119: "कृपया एम्बुलेंस बुलाएं। नंबर 119 है।", speakAed: "कृपया तुरंत AED मशीन लेकर आएं।" },
+        card2: { steps: [
+          { label: "① AED चालू करें", speak: "AED चालू करें और आवाज के निर्देशों का पालन करें।" },
+          { label: "② पैड लगाएं", speak: "छाती के कपड़े हटाएं और खाली त्वचा पर पैड लगाएं।" },
+          { label: "③ दूर हटें! (शॉक)", speak: "खतरा! शरीर से दूर हटें! बिजली का झटका दिया जा रहा है!" },
+          { label: "④ छाती दबाएं", speak: "छाती के बीच में जोर से, तेजी से और लगातार दबाते रहें।" }
+        ]}
+      },
+      "si": {
+        card0: { main: "ඔබට හොඳින්ද?\nසිහිය සහ හුස්ම පරීක්ෂා කරයි.", btnOk: "සිහිය ඇත・සාමාන්‍ය හුස්ම", btnOkSub: "OK ⚪", btnNg: "සිහිය නැත・හුස්ම නැත", btnNgSub: "හදිසි ❗" },
+        card1: { main: "හදිසි අවස්ථාවක්!\n119 අමතා AED යන්ත්‍රය රැගෙන එන්න!", btn119: "119 අමතන්න (ගිලන් රථය)", btnAed: "AED රැගෙන එන්න", speak119: "කරුණාකර ගිලන් රථයක් ගෙන්වන්න. අංකය 119.", speakAed: "කරුණාකර වහාම AED යන්ත්‍රය ගෙන එන්න." },
+        card2: { steps: [
+          { label: "① AED ක්‍රියාත්මක කරන්න", speak: "AED යන්ත්‍රය ක්‍රියාත්මක කර හඬ උපදෙස් අනුගමනය කරන්න." },
+          { label: "② පෑඩ් අලවන්න", speak: "පපුවේ ඇඳුම් ඉවත් කර නිරාවරණ සම මත පෑඩ් අලවන්න." },
+          { label: "③ ඉවත් වන්න! (විදුලි සැර)", speak: "අවදානම්! සිරුරෙන් ඉවත් වන්න! විදුලි සැර ලබා දෙනවා!" },
+          { label: "④ පපුව තෙරපන්න", speak: "පපුව මැද තදින්, වේගයෙන් සහ නොනවත්වා තෙරපන්න." }
+        ]}
+      },
+      "bn": {
+        card0: { main: "আপনি কি ঠিক আছেন?\nজ্ঞান ও শ্বাস-প্রশ্বাস পরীক্ষা করা হচ্ছে।", btnOk: "জ্ঞান আছে・স্বাভাবিক শ্বাস", btnOkSub: "OK ⚪", btnNg: "অজ্ঞান・শ্বাস নেই", btnNgSub: "জরুরি ❗" },
+        card1: { main: "জরুরি অবস্থা!\n১১৯-এ কল করুন এবং AED নিয়ে আসুন!", btn119: "১১৯-এ কল করুন (অ্যাম্বুলেন্স)", btnAed: "AED নিয়ে আসুন", speak119: "দয়া করে অ্যাম্বুলেন্স ডাকুন। নম্বর ১১৯।", speakAed: "দয়া করে দ্রুত AED যন্ত্রটি নিয়ে আসুন।" },
+        card2: { steps: [
+          { label: "① AED চালু করুন", speak: "AED চালু করুন এবং ভয়েস নির্দেশনা অনুসরণ করুন।" },
+          { label: "② প্যাড লাগান", speak: "বুকের কাপড় সরিয়ে খালি ত্বকে প্যাড শক্তভাবে লাগান।" },
+          { label: "③ দূরে সরে যান! (শক)", speak: "বিপদ! শরীর থেকে দূরে সরে যান! বৈদ্যুতিক শক দেওয়া হচ্ছে!" },
+          { label: "④ বুক চাপুন", speak: "বুকের মাঝখানে জোরে, দ্রুত এবং একটানা চাপ দিতে থাকুন।" }
+        ]}
+      },
+      "ur": {
+        card0: { main: "کیا آپ ٹھیک ہیں؟\nہوش اور سانس کی جانچ ہو رہی ہے۔", btnOk: "ہوش میں・معمول کی سانس", btnOkSub: "OK ⚪", btnNg: "بے ہوش・سانس نہیں", btnNgSub: "ہنگامی ❗" },
+        card1: { main: "ہنگامی صورتحال!\n119 پر کال کریں اور AED لائیں!", btn119: "119 پر کال کریں (ایمبولینس)", btnAed: "AED لے آئیں", speak119: "براہ کرم ایمبولینس بلائیں۔ نمبر 119 ہے۔", speakAed: "براہ کرم فوری طور پر AED مشین لے آئیں۔" },
+        card2: { steps: [
+          { label: "① AED آن کریں", speak: "AED آن کریں اور صوتی ہدایات پر عمل کریں۔" },
+          { label: "② پیڈز لگائیں", speak: "سینے سے کپڑے ہٹائیں اور جلد پر پیڈز مضبوطی سے لگائیں۔" },
+          { label: "③ پیچھے ہٹیں! (جھٹکا)", speak: "خطرہ! جسم سے دور ہٹیں! بجلی کا جھٹکا دیا جا رہا ہے!" },
+          { label: "④ سینہ دبائیں", speak: "سینے کے درمیان زور سے، تیزی سے اور مسلسل دباتے رہیں۔" }
+        ]}
+      },
+      "pt-br": {
+        card0: { main: "Você está bem?\nVerificando consciência e respiração.", btnOk: "Consciente・Respiração normal", btnOkSub: "OK ⚪", btnNg: "Sem resposta・Sem respirar", btnNgSub: "EMERGÊNCIA ❗" },
+        card1: { main: "EMERGÊNCIA!\nLigue para o 119 e traga um DEA!", btn119: "Ligar 119 (Ambulância)", btnAed: "Trazer o DEA (AED)", speak119: "Por favor, chame uma ambulância. O número é 119.", speakAed: "Por favor, traga o desfibrilador AED imediatamente." },
+        card2: { steps: [
+          { label: "① Ligar o DEA", speak: "Ligue o aparelho e siga as instruções de voz." },
+          { label: "② Colar os eletrodos", speak: "Exponha o peito e cole os eletrodos na pele nua." },
+          { label: "③ Afaste-se! (Choque)", speak: "Perigo! Afastem-se do paciente! Choque sendo aplicado!" },
+          { label: "④ Compressão torácica", speak: "Empurre forte e rápido no centro do peito sem parar." }
+        ]}
+      },
+      "mn": {
+        card0: { main: "Та зүгээр үү?\nУхаан ба амьсгалыг шалгаж байна.", btnOk: "Ухаантай・Хэвийн амьсгал", btnOkSub: "OK ⚪", btnNg: "Ухаангүй・Амьсгалгүй", btnNgSub: "ЯАРАЛТАЙ ❗" },
+        card1: { main: "ЯАРАЛТАЙ!\n119 рүү залгаж AED авчирна уу!", btn119: "119 залгах (Түргэн)", btnAed: "AED авчрах", speak119: "Түргэн тусламж дуудаарай. Утасны дугаар 119.", speakAed: "AED төхөөрөмжийг яаралтай авчирна уу." },
+        card2: { steps: [
+          { label: "① AED асаах", speak: "AED-г асааж дуут зааврыг дагана уу." },
+          { label: "② Наалт наах", speak: "Цээжний хувцсыг тайлж нүцгэн арьсан дээр наалтыг наана уу." },
+          { label: "③ Холд! (Цахилгаан цохилт)", speak: "Аюултай! Биеэс холдоорой! Цахилгаан цохилт өгнө!" },
+          { label: "④ Цээж шахах", speak: "Цээжний голд хүчтэй, хурдан, тасралтгүй дарна уу." }
+        ]}
+      },
+      "ru": {
+        card0: { main: "Вы в порядке?\nПроверка сознания и дыхания.", btnOk: "В сознании・Дышит", btnOkSub: "OK ⚪", btnNg: "Без сознания・Не дышит", btnNgSub: "ЭКСТРЕННО ❗" },
+        card1: { main: "ЭКСТРЕННАЯ СИТУАЦИЯ!\nПозвоните 119 и принесите АЭД!", btn119: "Позвонить 119 (Скорая)", btnAed: "Принести АЭД (AED)", speak119: "Вызовите скорую помощь по номеру 119.", speakAed: "Срочно принесите дефибриллятор АЭД." },
+        card2: { steps: [
+          { label: "① Включить АЭД", speak: "Включите АЭД и следуйте голосовым подсказкам." },
+          { label: "② Наклеить электроды", speak: "Освободите грудь и наклейте электроды на голую кожу." },
+          { label: "③ Отойдите! (Разряд)", speak: "Опасно! Отойдите от пострадавшего! Подается разряд!" },
+          { label: "④ Надавливания на грудь", speak: "Нажимайте сильно, быстро и непрерывно в центр груди." }
+        ]}
+      },
+      "uk": {
+        card0: { main: "З вами все гаразд?\nПеревірка свідомості та дихання.", btnOk: "У свідомості・Дихає", btnOkSub: "OK ⚪", btnNg: "Без свідомості・Не дихає", btnNgSub: "ЕКСТРЕНО ❗" },
+        card1: { main: "ЕКСТРЕНА СИТУАЦІЯ!\nТелефонуйте 119 і принесіть АЗД!", btn119: "Викликати 119 (Швидка)", btnAed: "Принести АЗД (AED)", speak119: "Викличте швидку допомогу за номером 119.", speakAed: "Терміново принесіть дефібрилятор AED." },
+        card2: { steps: [
+          { label: "① Увімкнути АЗД", speak: "Увімкніть дефібрилятор і дотримуйтесь голосових підказок." },
+          { label: "② Наклеїти електроди", speak: "Звільніть груди та наклейте електроди на голу шкіру." },
+          { label: "③ Відійдіть! (Розряд)", speak: "Небезпечно! Відійдіть від постраждалого! Подається розряд!" },
+          { label: "④ Натискання на груди", speak: "Натискайте сильно, швидко та безперервно в центр грудей." }
+        ]}
+      },
+      "de": {
+        card0: { main: "Geht es Ihnen gut?\nBewusstsein und Atmung prüfen.", btnOk: "Bei Bewusstsein・Atmet", btnOkSub: "OK ⚪", btnNg: "Bewusstlos・Keine Atmung", btnNgSub: "NOTFALL ❗" },
+        card1: { main: "NOTFALL!\nBitte 119 anrufen und einen AED holen!", btn119: "119 anrufen (Notruf)", btnAed: "AED holen", speak119: "Bitte rufen Sie den Notruf 119 an.", speakAed: "Bitte holen Sie sofort einen Defibrillator AED." },
+        card2: { steps: [
+          { label: "① AED einschalten", speak: "Schalten Sie den AED ein und folgen Sie den Sprachanweisungen." },
+          { label: "② Elektroden aufkleben", speak: "Brust freimachen und Elektroden fest auf die nackte Haut kleben." },
+          { label: "③ Wegtreten! (Schock)", speak: "Gefahr! Bitte zurücktreten! Schock wird abgegeben!" },
+          { label: "④ Herzdruckmassage", speak: "Drücken Sie fest, schnell und ununterbrochen auf die Brustmitte." }
+        ]}
+      },
+      "fr": {
+        card0: { main: "Est-ce que ça va ?\nVérification de la conscience et respiration.", btnOk: "Conscient・Respire", btnOkSub: "OK ⚪", btnNg: "Inconscient・Ne respire pas", btnNgSub: "URGENCE ❗" },
+        card1: { main: "URGENCE !\nAppelez le 119 et apportez un DAE !", btn119: "Appeler le 119 (Secours)", btnAed: "Apporter un DAE (AED)", speak119: "Appelez les secours. Le numéro est le 119.", speakAed: "Apportez un défibrillateur AED immédiatement." },
+        card2: { steps: [
+          { label: "① Allumer le DAE", speak: "Allumez le défibrillateur et suivez les instructions vocales." },
+          { label: "② Poser les électrodes", speak: "Dénudez la poitrine et collez fermement les électrodes." },
+          { label: "③ Écartez-vous ! (Choc)", speak: "Danger ! Écartez-vous du patient ! Choc en cours !" },
+          { label: "④ Massage cardiaque", speak: "Appuyez fort, vite et sans arrêt au centre de la poitrine." }
+        ]}
+      },
+      "it": {
+        card0: { main: "Tutto bene?\nControllo coscienza e respiro.", btnOk: "Cosciente・Respira", btnOkSub: "OK ⚪", btnNg: "Incosciente・Non respira", btnNgSub: "EMERGENZA ❗" },
+        card1: { main: "EMERGENZA!\nChiami il 119 e porti un DAE!", btn119: "Chiamare 119 (Emergenza)", btnAed: "Portare un DAE (AED)", speak119: "Chiami i soccorsi al numero 119.", speakAed: "Porti subito un defibrillatore AED." },
+        card2: { steps: [
+          { label: "① Accendere il DAE", speak: "Accenda il defibrillatore e segua le istruzioni vocali." },
+          { label: "② Applicare le piastre", speak: "Scopra il torace e applichi le piastre sulla pelle nuda." },
+          { label: "③ Allontanarsi! (Scarica)", speak: "Pericolo! Allontanarsi dal paziente! Scarica in corso!" },
+          { label: "④ Compressioni toraciche", speak: "Prema forte, veloce e senza sosta al centro del torace." }
+        ]}
+      },
+      "nl": {
+        card0: { main: "Gaat het?\nBewustzijn en ademhaling controleren.", btnOk: "Bij bewustzijn・Ademt", btnOkSub: "OK ⚪", btnNg: "Bewusteloos・Geen adem", btnNgSub: "NOODGEVAL ❗" },
+        card1: { main: "NOODGEVAL!\nBel 119 en haal een AED!", btn119: "Bel 119 (Ambulance)", btnAed: "Haal een AED", speak119: "Bel alstublieft het alarmnummer 119.", speakAed: "Haal alstublieft direct een AED-defibrillator." },
+        card2: { steps: [
+          { label: "① AED aanzetten", speak: "Zet de AED aan en volg de gesproken instructies." },
+          { label: "② Elektroden plakken", speak: "Ontbloot de borst en plak de elektroden op de blote huid." },
+          { label: "③ Afstand houden! (Schok)", speak: "Gevaar! Blijf uit de buurt! Er wordt een schok gegeven!" },
+          { label: "④ Borstcompressies", speak: "Duw krachtig, snel en ononderbroken op het midden van de borst." }
+        ]}
+      },
+      "ja": {
+        card0: { main: "大丈夫ですか？ もしもし！\n意識と呼吸を確認します。", btnOk: "意識・呼吸あり", btnOkSub: "OK ⚪", btnNg: "反応なし・呼吸なし", btnNgSub: "緊急 ❗" },
+        card1: { main: "緊急事態です！\n119番通報とAEDを持ってきてください！", btn119: "119番に電話してください（救急車）", btnAed: "AEDを持ってきてください", speak119: "救急車を呼んでください。電話番号は119番です。", speakAed: "AEDを持ってきてください。急いでください。" },
+        card2: { steps: [
+          { label: "① 電源ON", speak: "AEDの電源を入れ、音声案内に従ってください。" },
+          { label: "② パッド貼付", speak: "胸の服を脱がせ、パッドを素肌にしっかり貼ってください。" },
+          { label: "③ 離れて！", speak: "危ない！体から離れてください！電気ショックを行います！" },
+          { label: "④ 胸骨圧迫", speak: "胸の真ん中を、強く・速く・絶え間なく押し続けてください。" }
+        ]}
+      }
+    };
+
+    function getCprTranslation() {
+      return cprData[currentLanguage] || cprData['en'];
+    }
+
+    function speakTextByCurrentLang(text) {
+      if (!synth || !text) return;
+      synth.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      const langCode = CPR_LANG_CODE_MAP[currentLanguage] || 'en-US';
+      utterance.lang = langCode;
+      const targetVoice = voices.find(v => v.lang.startsWith(langCode));
+      if (targetVoice) {
+        utterance.voice = targetVoice;
+      }
+      synth.speak(utterance);
+    }
+
+    function replayCurrentSpeech() {
+      triggerFeedback();
+      if (currentCategory !== 'cpr') {
+        if (isDetailMode) {
+          speakDetailQuestion();
+        } else {
+          speakQuestion();
+        }
+        return;
+      }
+      const t = getCprTranslation();
+      if (currentCprCardIndex === 0) {
+        speakTextByCurrentLang(t.card0.main);
+      } else if (currentCprCardIndex === 1) {
+        speakTextByCurrentLang(t.card1.main);
+      } else {
+        speakTextByCurrentLang(t.card2.steps[currentAedStep].speak);
+      }
+    }
+
+    function selectCprCard(index, silent) {
+      triggerFeedback();
+      currentCprCardIndex = index;
+      const cards = document.querySelectorAll('.question-card');
+      cards.forEach(card => card.classList.remove('active'));
+      const activeCard = document.getElementById(`q-card-cpr-${index}`);
+      if (activeCard) activeCard.classList.add('active');
+      renderCprMode();
+      if (!silent) {
+        const t = getCprTranslation();
+        if (index === 0) speakTextByCurrentLang(t.card0.main);
+        else if (index === 1) speakTextByCurrentLang(t.card1.main);
+        else speakTextByCurrentLang(t.card2.steps[currentAedStep].speak);
+      }
+    }
+
+    function selectAedStep(stepIdx) {
+      triggerFeedback();
+      currentAedStep = stepIdx;
+      if (stepIdx === 1) cprState.aedAttached = true;
+      if (stepIdx === 3) cprState.doingCpr = true;
+      renderCprMode();
+      const t = getCprTranslation();
+      speakTextByCurrentLang(t.card2.steps[stepIdx].speak);
+    }
+
+    function handleCprAnswer(actionType) {
+      triggerFeedback();
+      const t = getCprTranslation();
+      if (actionType === 'ok') {
+        cprState.consciousness = 'あり';
+        cprState.breathing = '普段通り';
+        renderCprMode();
+      } else if (actionType === 'ng') {
+        cprState.consciousness = 'なし';
+        cprState.breathing = 'なし・異常';
+        renderCprMode();
+      } else if (actionType === '119') {
+        cprState.called119 = true;
+        renderCprMode();
+        speakTextByCurrentLang(t.card1.speak119);
+      } else if (actionType === 'aed') {
+        cprState.calledAed = true;
+        renderCprMode();
+        speakTextByCurrentLang(t.card1.speakAed);
+      }
+    }
+
+    function renderCprMode() {
+      const t = getCprTranslation();
+      const qTextElement = document.getElementById('foreign-question-text');
+      const qBubble = qTextElement ? qTextElement.parentElement : null;
+      const container = document.getElementById('answer-buttons-container');
+      const jpBox = document.getElementById('selected-question-jp-box');
+      if (!qTextElement || !container) return;
+
+      container.innerHTML = '';
+      if (qBubble) qBubble.classList.remove('cpr-danger');
+
+      if (currentCprCardIndex === 0) {
+        qTextElement.textContent = t.card0.main;
+        if (jpBox) {
+          if (cprState.consciousness === 'なし' || cprState.breathing === 'なし・異常') {
+            jpBox.textContent = cprJpGuides.card0Emergency;
+          } else {
+            jpBox.textContent = cprJpGuides.card0;
+          }
+        }
+        container.className = 'answer-grid';
+
+        const btnOk = document.createElement('button');
+        btnOk.className = 'answer-btn btn-safe';
+        btnOk.innerHTML = `<span>${t.card0.btnOk}</span><span class="answer-btn-sub">${t.card0.btnOkSub}</span>`;
+        btnOk.onclick = () => handleCprAnswer('ok');
+        container.appendChild(btnOk);
+
+        const btnNg = document.createElement('button');
+        btnNg.className = 'answer-btn btn-yes';
+        btnNg.innerHTML = `<span>${t.card0.btnNg}</span><span class="answer-btn-sub">${t.card0.btnNgSub}</span>`;
+        btnNg.onclick = () => handleCprAnswer('ng');
+        container.appendChild(btnNg);
+      } else if (currentCprCardIndex === 1) {
+        qTextElement.textContent = t.card1.main;
+        if (jpBox) jpBox.textContent = cprJpGuides.card1;
+        container.className = 'answer-grid';
+
+        const btn119 = document.createElement('button');
+        btn119.className = 'answer-btn btn-yes';
+        btn119.style.fontSize = '1.05rem';
+        btn119.innerHTML = `<span>📞 ${t.card1.btn119}</span>`;
+        btn119.onclick = () => handleCprAnswer('119');
+        container.appendChild(btn119);
+
+        const btnAed = document.createElement('button');
+        btnAed.className = 'answer-btn';
+        btnAed.style.background = 'linear-gradient(135deg, #FF9800, #E65100)';
+        btnAed.style.fontSize = '1.05rem';
+        btnAed.innerHTML = `<span>⚡ ${t.card1.btnAed}</span>`;
+        btnAed.onclick = () => handleCprAnswer('aed');
+        container.appendChild(btnAed);
+      } else {
+        const activeStep = t.card2.steps[currentAedStep];
+        qTextElement.textContent = activeStep.speak;
+        if (jpBox) jpBox.textContent = cprJpGuides.aedSteps[currentAedStep];
+        if (qBubble && currentAedStep === 2) {
+          qBubble.classList.add('cpr-danger');
+        }
+        container.className = 'answer-grid cpr-aed-grid';
+
+        t.card2.steps.forEach((step, idx) => {
+          const btn = document.createElement('button');
+          let cls = 'answer-btn cpr-aed-btn';
+          if (idx === 2) cls += ' step-shock';
+          if (idx === currentAedStep) cls += ' active-step';
+          btn.className = cls;
+          btn.innerHTML = `<span>${step.label}</span>`;
+          btn.onclick = () => selectAedStep(idx);
+          container.appendChild(btn);
+        });
+      }
+
+      if (qBubble) {
+        qBubble.classList.remove('pulse');
+        void qBubble.offsetWidth;
+        qBubble.classList.add('pulse');
+      }
+      updateCprUiSync();
+    }
+
+    function updateCprUiSync() {
+      const summary = document.getElementById('cpr-status-summary');
+      if (summary) {
+        const flags = [];
+        if (cprState.called119) flags.push('119済');
+        if (cprState.calledAed) flags.push('AED依頼');
+        if (cprState.doingCpr) flags.push('圧迫中');
+        if (cprState.aedAttached) flags.push('AED装着');
+        const flagStr = flags.length > 0 ? ' / ' + flags.join('・') : '';
+        summary.textContent = `意識:${cprState.consciousness} / 呼吸:${cprState.breathing}${flagStr}`;
+      }
+
+      const conMap = { 'あり': 'cpr-btn-con-ok', 'なし': 'cpr-btn-con-ng', '未確認': 'cpr-btn-con-un' };
+      ['cpr-btn-con-ok', 'cpr-btn-con-ng', 'cpr-btn-con-un'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('active-ok', 'active-ng');
+      });
+      const activeCon = document.getElementById(conMap[cprState.consciousness]);
+      if (activeCon) {
+        activeCon.classList.add(cprState.consciousness === 'あり' ? 'active-ok' : (cprState.consciousness === 'なし' ? 'active-ng' : 'active-ok'));
+      }
+
+      const breMap = { '普段通り': 'cpr-btn-bre-ok', 'なし・異常': 'cpr-btn-bre-ng', '未確認': 'cpr-btn-bre-un' };
+      ['cpr-btn-bre-ok', 'cpr-btn-bre-ng', 'cpr-btn-bre-un'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('active-ok', 'active-ng');
+      });
+      const activeBre = document.getElementById(breMap[cprState.breathing]);
+      if (activeBre) {
+        activeBre.classList.add(cprState.breathing === '普段通り' ? 'active-ok' : (cprState.breathing === 'なし・異常' ? 'active-ng' : 'active-ok'));
+      }
+
+      const flagMap = {
+        called119: 'cpr-flag-119',
+        calledAed: 'cpr-flag-aed',
+        doingCpr: 'cpr-flag-cpr',
+        aedAttached: 'cpr-flag-pad'
+      };
+      for (const key in flagMap) {
+        const el = document.getElementById(flagMap[key]);
+        if (el) {
+          el.classList.toggle('active-ok', !!cprState[key]);
+        }
+      }
+    }
+
+    function showCpr119Modal() {
+      triggerFeedback();
+      const countryBox = document.getElementById('cpr-119-country');
+      if (countryBox) {
+        const flagCards = document.querySelectorAll('.flag-card');
+        const activeCard = Array.from(flagCards).find(card => {
+          const onclickAttr = card.getAttribute('onclick') || '';
+          return onclickAttr.includes(`selectLanguage('${currentLanguage}')`);
+        });
+        if (activeCard) {
+          const flagSvg = activeCard.querySelector('.flag-svg-container').innerHTML;
+          const countryName = activeCard.querySelector('span').textContent;
+          const nativeLang = activeCard.querySelector('.native-lang').textContent;
+          countryBox.innerHTML = `
+            <div style="width: 40px; aspect-ratio: 3/2; border: 1px solid rgba(255,255,255,0.2); border-radius: 4px; overflow: hidden; display: flex; align-items: center;">${flagSvg}</div>
+            <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 1px; line-height: 1.2;">
+              <span style="font-size: 0.9rem; font-weight: bold; color: #FFF;">対象国籍/言語: ${countryName}</span>
+              <span style="font-size: 0.72rem; color: var(--color-text-muted);">${nativeLang}</span>
+            </div>
+          `;
+        }
+      }
+      updateCprUiSync();
+      document.getElementById('cpr-119-modal').classList.remove('hidden');
+    }
+
+    function closeCpr119Modal() {
+      triggerFeedback();
+      document.getElementById('cpr-119-modal').classList.add('hidden');
+    }
+
+    function setCprField(field, value) {
+      triggerFeedback();
+      cprState[field] = value;
+      if (currentCategory === 'cpr') renderCprMode();
+      else updateCprUiSync();
+    }
+
+    function toggleCprFlag(flagName) {
+      triggerFeedback();
+      cprState[flagName] = !cprState[flagName];
+      updateCprUiSync();
+    }
+
+    function resetCprState() {
+      triggerFeedback();
+      cprState = {
+        consciousness: '未確認',
+        breathing: '未確認',
+        called119: false,
+        calledAed: false,
+        doingCpr: false,
+        aedAttached: false
+      };
+      if (currentCategory === 'cpr') renderCprMode();
+      else updateCprUiSync();
+    }
+
+    // 胸骨圧迫テンポガイド（110回/分 メトロノーム：Web Audio API）
+    let metronomeTimer = null;
+    let metronomeCount = 0;
+    let metronomeAudioCtx = null;
+
+    function playMetronomeBeat(isAccent) {
+      try {
+        if (!metronomeAudioCtx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          metronomeAudioCtx = new AudioCtx();
+        }
+        if (metronomeAudioCtx.state === 'suspended') {
+          metronomeAudioCtx.resume();
+        }
+        const now = metronomeAudioCtx.currentTime;
+        const osc = metronomeAudioCtx.createOscillator();
+        const gain = metronomeAudioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(isAccent ? 1175 : 880, now);
+        gain.gain.setValueAtTime(0.35, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        osc.connect(gain);
+        gain.connect(metronomeAudioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.065);
+      } catch (e) {
+        // 音声再生不可時は無音で視覚・カウントのみ継続
+      }
+    }
+
+    function tickMetronome() {
+      metronomeCount++;
+      const countEl = document.getElementById('metronome-count');
+      if (countEl) countEl.textContent = String(metronomeCount);
+      const lamp = document.getElementById('metronome-lamp');
+      if (lamp) {
+        lamp.classList.add('beat');
+        setTimeout(() => lamp.classList.remove('beat'), 120);
+      }
+      playMetronomeBeat(metronomeCount % 10 === 0);
+    }
+
+    function toggleMetronome() {
+      if (metronomeTimer) {
+        stopMetronome();
+        return;
+      }
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx && !metronomeAudioCtx) {
+          metronomeAudioCtx = new AudioCtx();
+        }
+        if (metronomeAudioCtx && metronomeAudioCtx.state === 'suspended') {
+          metronomeAudioCtx.resume();
+        }
+      } catch (e) {}
+
+      metronomeCount = 0;
+      cprState.doingCpr = true;
+      updateCprUiSync();
+      const btn = document.getElementById('metronome-toggle-btn');
+      if (btn) {
+        btn.textContent = '■ 圧迫テンポ停止';
+        btn.classList.add('running');
+      }
+      tickMetronome();
+      metronomeTimer = setInterval(tickMetronome, Math.round(60000 / 110));
+    }
+
+    function stopMetronome() {
+      if (metronomeTimer) {
+        clearInterval(metronomeTimer);
+        metronomeTimer = null;
+      }
+      const btn = document.getElementById('metronome-toggle-btn');
+      if (btn) {
+        btn.textContent = '▶ 圧迫テンポ開始';
+        btn.classList.remove('running');
+      }
+      const lamp = document.getElementById('metronome-lamp');
+      if (lamp) lamp.classList.remove('beat');
     }
   </script>
 
