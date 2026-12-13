@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Link大村市消防団 - 多言語指差し防災アプリ</title>
+  <title>Link 大村市消防団 - 多言語指差し救命アプリ</title>
   
   <!-- 標準PWAマニフェストファイルの読み込み -->
   <link rel="manifest" href="./manifest.json">
   
-  <meta name="theme-color" content="#E53935">
+  <meta name="theme-color" content="#047857">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Link大村市消防団">
@@ -1084,9 +1084,302 @@
         color: #FFFFFF;
         border-color: var(--color-warning);
       }
+
+      /* ----------------------------------------------------
+         5. 4アプリ統一ヘッダー（パターン2：深い連携グリーン系）
+         ---------------------------------------------------- */
+      body, html {
+        height: 100vh;
+        height: 100dvh;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .app-shell-body {
+        flex: 1;
+        min-height: 0;
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+      }
+      .welcome-screen {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 100;
+      }
+      .app-container {
+        width: 100%;
+        height: 100%;
+      }
+      #offline-banner {
+        display: none !important;
+      }
+
+      /* 統一ヘッダー：外枠 */
+      .app-header {
+        position: sticky;
+        top: 0;
+        z-index: 150;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.25);
+        flex-shrink: 0;
+        width: 100%;
+      }
+      .app-header-relative {
+        position: relative;
+      }
+      .app-header-bar {
+        background: linear-gradient(to right, #047857, #065f46);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        padding: 10px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      @media (min-width: 768px) {
+        .app-header-bar {
+          padding: 10px 20px;
+        }
+      }
+      .app-header-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+      .app-header-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 12px;
+        object-fit: cover;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        flex-shrink: 0;
+        background-color: #ffffff;
+      }
+      .app-header-title {
+        font-size: 1rem;
+        font-weight: 900;
+        color: #ffffff;
+        letter-spacing: -0.025em;
+        line-height: 1;
+        white-space: nowrap;
+      }
+      @media (min-width: 640px) {
+        .app-header-title {
+          font-size: 1.125rem;
+        }
+      }
+      .online-status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 9999px;
+        background-color: rgba(0, 0, 0, 0.35);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        font-size: 11px;
+        font-weight: 700;
+        color: #ffffff;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 9999px;
+        flex-shrink: 0;
+      }
+      .status-dot.online {
+        background-color: #34d399;
+        box-shadow: 0 0 6px rgba(52, 211, 153, 0.8);
+      }
+      .status-dot.offline {
+        background-color: #fbbf24;
+        box-shadow: none;
+      }
+
+      /* 中央スロット（PC表示用ナビタブ） */
+      .app-header-nav {
+        display: none;
+        align-items: center;
+        gap: 4px;
+        background-color: rgba(0, 0, 0, 0.25);
+        padding: 4px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+      }
+      .app-header-nav-btn {
+        background: transparent;
+        border: none;
+        color: rgba(255, 255, 255, 0.85);
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 0.82rem;
+        font-weight: 800;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.15s;
+      }
+      .app-header-nav-btn:hover {
+        background-color: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+      }
+      .app-header-nav-btn.active {
+        background-color: #ffffff;
+        color: #065f46;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      }
+      @media (min-width: 768px) {
+        .app-header.is-main-view .app-header-nav {
+          display: flex;
+        }
+      }
+
+      /* 右側アクションボタン */
+      .app-header-right {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .app-header-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 6px 10px;
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background-color 0.15s, transform 0.1s;
+      }
+      .app-header-btn:active {
+        transform: scale(0.96);
+      }
+      .app-header-btn-dark {
+        background-color: rgba(0, 0, 0, 0.30);
+        border: 1px solid rgba(255, 255, 255, 0.20);
+        color: #ffffff;
+      }
+      .app-header-btn-dark:hover {
+        background-color: rgba(0, 0, 0, 0.45);
+      }
+      .app-header-btn-white {
+        background-color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        color: #065f46;
+      }
+      .app-header-btn-white:hover {
+        background-color: #ecfdf5;
+      }
+      .app-header:not(.is-main-view) #header-lang-btn {
+        display: none;
+      }
+      @media (max-width: 767px) {
+        .app-header.is-main-view #header-guide-btn {
+          display: none;
+        }
+      }
+      @media (max-width: 420px) {
+        .app-header-bar {
+          padding: 8px 10px;
+          gap: 6px;
+        }
+        .app-header-left {
+          gap: 6px;
+        }
+        .app-header-icon {
+          width: 32px;
+          height: 32px;
+          border-radius: 10px;
+        }
+        .app-header-title {
+          font-size: 0.9rem;
+        }
+        .online-status-pill {
+          padding: 3px 7px;
+          font-size: 10px;
+          gap: 4px;
+        }
+        .app-header-btn {
+          padding: 5px 8px;
+          font-size: 11px;
+        }
+      }
+
+      /* ヘッダー常時表示に伴う1画面収まり最適化 */
+      .section-member {
+        border-top: 4px solid #047857;
+        padding: 6px 12px 8px 12px;
+      }
+      .section-member .section-header {
+        display: none;
+      }
+      .section-foreigner {
+        padding: 8px 12px;
+      }
+      .foreigner-question-bubble {
+        min-height: 76px;
+        max-height: 120px;
+        margin-bottom: 8px;
+      }
+      .answer-btn {
+        height: 86px;
+      }
+      .answer-btn.cpr-aed-btn {
+        height: 64px;
+      }
+      .question-grid {
+        max-height: 124px;
+        margin-bottom: 6px;
+      }
+      .question-card {
+        height: 58px;
+      }
+      .question-grid.cpr-mode {
+        max-height: 60px;
+      }
     </style>
 </head>
 <body>
+
+  <!-- 統一共通ヘッダー（Link 大村市消防団：深い連携グリーン系） -->
+  <header id="app-header" class="app-header">
+    <div class="app-header-relative">
+      <div class="app-header-bar">
+        <div class="app-header-left">
+          <img src="./icon.jpg" alt="Link 大村市消防団" class="app-header-icon">
+          <h1 class="app-header-title">Link 大村市消防団</h1>
+          <span id="online-status-pill" class="online-status-pill" aria-live="polite">
+            <span id="online-status-dot" class="status-dot online"></span>
+            <span id="online-status-text">オンライン</span>
+          </span>
+        </div>
+
+        <!-- PC表示用 中央ナビタブ -->
+        <nav id="header-nav-tabs" class="app-header-nav" aria-label="カテゴリ切替">
+          <button class="app-header-nav-btn active" id="header-tab-fire" onclick="switchCategory('fire')">🚒 緊急</button>
+          <button class="app-header-nav-btn" id="header-tab-admin" onclick="switchCategory('admin')">🏫 避難所</button>
+          <button class="app-header-nav-btn" id="header-tab-cpr" onclick="switchCategory('cpr')">❤️ 救命(試作)</button>
+        </nav>
+
+        <!-- 右側アクションボタン -->
+        <div class="app-header-right">
+          <a href="./guide.html" id="header-guide-btn" class="app-header-btn app-header-btn-dark">📖 ガイド</a>
+          <button id="header-lang-btn" class="app-header-btn app-header-btn-white" onclick="showWelcomeScreen()">🌐 言語変更</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell-body">
 
   <!-- 1. 起動画面（言語選択） -->
   <div id="welcome-screen" class="welcome-screen">
@@ -1663,6 +1956,8 @@
 
   </div>
 
+  </div><!-- /.app-shell-body -->
+
   <!-- 4. 119番通報時の「伝えることチェック」モーダル -->
   <div id="cpr-119-modal" class="history-modal hidden">
     <div class="modal-content">
@@ -1737,7 +2032,7 @@
   <script>
     // PWA強制キャッシュクリアロジック (v20)
     (function() {
-      const CURRENT_VERSION = 'link-omura-pwa-v50';
+      const CURRENT_VERSION = 'link-omura-pwa-v51';
       if (localStorage.getItem('app_pwa_version') !== CURRENT_VERSION) {
         if ('serviceWorker' in navigator) {
           navigator.serviceWorker.getRegistrations().then(registrations => {
@@ -4670,6 +4965,19 @@
       // オンライン・オフライン検知
       const updateOnlineStatus = () => {
         const offlineBanner = document.getElementById('offline-banner');
+        const statusDot = document.getElementById('online-status-dot');
+        const statusText = document.getElementById('online-status-text');
+        if (statusDot && statusText) {
+          if (navigator.onLine) {
+            statusDot.classList.remove('offline');
+            statusDot.classList.add('online');
+            statusText.textContent = 'オンライン';
+          } else {
+            statusDot.classList.remove('online');
+            statusDot.classList.add('offline');
+            statusText.textContent = 'オフライン';
+          }
+        }
         if (navigator.onLine) {
           offlineBanner.style.display = 'none';
         } else {
@@ -4868,6 +5176,10 @@
       const normalLogBox = document.getElementById('normal-response-log-box');
       if (qGrid) qGrid.classList.toggle('cpr-mode', category === 'cpr');
       if (cprPanel) cprPanel.classList.toggle('visible', category === 'cpr');
+      ['fire', 'admin', 'cpr'].forEach(cat => {
+        const hTab = document.getElementById('header-tab-' + cat);
+        if (hTab) hTab.classList.toggle('active', category === cat);
+      });
       if (cprStatusBar) cprStatusBar.classList.toggle('visible', category === 'cpr');
       if (normalLogBox) normalLogBox.style.display = category === 'cpr' ? 'none' : 'flex';
 
@@ -4896,6 +5208,8 @@
       triggerFeedback();
       currentLanguage = lang;
       document.getElementById('welcome-screen').classList.add('hidden');
+      const appHeader = document.getElementById('app-header');
+      if (appHeader) appHeader.classList.add('is-main-view');
       renderApp();
     }
 
@@ -4904,6 +5218,8 @@
       triggerFeedback();
       stopMetronome();
       document.getElementById('welcome-screen').classList.remove('hidden');
+      const appHeader = document.getElementById('app-header');
+      if (appHeader) appHeader.classList.remove('is-main-view');
     }
 
     // 質問選択（団員側）

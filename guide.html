@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Link大村市消防団 - ご利用ガイド</title>
+    <meta name="theme-color" content="#047857">
+    <title>Link 大村市消防団 - ご利用ガイド</title>
     
     <!-- Google Fonts: Inter & Noto Sans JP -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,25 +42,141 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* ヘッダー */
-        header {
+        /* 統一共通ヘッダー（Link 大村市消防団：深い連携グリーン系） */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.25), 0 2px 4px -2px rgba(0, 0, 0, 0.2);
+            flex-shrink: 0;
+            width: 100%;
+        }
+        .app-header-relative {
+            position: relative;
+        }
+        .app-header-bar {
+            background: linear-gradient(to right, #047857, #065f46);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 0.625rem 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+        @media (min-width: 768px) {
+            .app-header-bar {
+                padding: 0.625rem 1.25rem;
+            }
+        }
+        .app-header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            min-width: 0;
+        }
+        .app-header-icon {
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 0.75rem;
+            object-fit: cover;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            flex-shrink: 0;
+            background-color: #ffffff;
+        }
+        .app-header-title {
+            font-size: 1rem;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: -0.025em;
+            line-height: 1;
+            white-space: nowrap;
+        }
+        @media (min-width: 640px) {
+            .app-header-title {
+                font-size: 1.125rem;
+            }
+        }
+        .online-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.25rem 0.625rem;
+            border-radius: 9999px;
+            background-color: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            font-size: 11px;
+            font-weight: 700;
+            color: #ffffff;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .status-dot {
+            width: 0.5rem;
+            height: 0.5rem;
+            border-radius: 9999px;
+            flex-shrink: 0;
+        }
+        .status-dot.online {
+            background-color: #34d399;
+            box-shadow: 0 0 6px rgba(52, 211, 153, 0.8);
+        }
+        .status-dot.offline {
+            background-color: #fbbf24;
+            box-shadow: none;
+        }
+        .app-header-right {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+        .app-header-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.375rem 0.75rem;
+            border-radius: 0.625rem;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background-color 0.15s;
+        }
+        .app-header-btn-white {
+            background-color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            color: #065f46;
+        }
+        .app-header-btn-white:hover {
+            background-color: #ecfdf5;
+        }
+        @media (max-width: 420px) {
+            .app-header-title { font-size: 0.9rem; }
+            .app-header-icon { width: 2rem; height: 2rem; }
+            .online-status-pill { padding: 0.2rem 0.45rem; font-size: 10px; }
+            .app-header-btn { padding: 0.35rem 0.55rem; font-size: 11px; }
+        }
+
+        /* ガイド表紙 */
+        .guide-hero {
             background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-light) 100%);
             color: white;
             padding: 2.5rem 1rem;
             text-align: center;
             position: relative;
             overflow: hidden;
-            border-bottom: 5px solid var(--primary);
+            border-bottom: 5px solid #047857;
         }
 
-        header::before {
+        .guide-hero::before {
             content: '';
             position: absolute;
             top: -50%;
             left: -50%;
             width: 200%;
             height: 200%;
-            background: radial-gradient(circle, rgba(229, 57, 53, 0.15) 0%, transparent 60%);
+            background: radial-gradient(circle, rgba(4, 120, 87, 0.2) 0%, transparent 60%);
             pointer-events: none;
         }
 
@@ -73,7 +190,7 @@
             align-items: center;
             justify-content: center;
             box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-            border: 3px solid var(--primary);
+            border: 3px solid #047857;
             overflow: hidden;
         }
 
@@ -83,17 +200,17 @@
             object-fit: cover;
         }
 
-        header h1 {
+        .guide-hero h1 {
             font-size: 2rem;
             font-weight: 900;
             letter-spacing: -0.05em;
             margin-bottom: 0.5rem;
-            background: linear-gradient(to right, #ffffff, #ffcdd2);
+            background: linear-gradient(to right, #ffffff, #a7f3d0);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        header p {
+        .guide-hero p {
             font-size: 1rem;
             color: #b0bec5;
             font-weight: 700;
@@ -501,14 +618,33 @@
 </head>
 <body>
 
-    <!-- ヘッダー -->
-    <header>
+    <!-- 統一共通ヘッダー（Link 大村市消防団：深い連携グリーン系） -->
+    <header class="app-header">
+        <div class="app-header-relative">
+            <div class="app-header-bar">
+                <div class="app-header-left">
+                    <img src="./icon.jpg" alt="Link 大村市消防団" class="app-header-icon">
+                    <h1 class="app-header-title">Link 大村市消防団</h1>
+                    <span class="online-status-pill" aria-live="polite">
+                        <span id="online-status-dot" class="status-dot online"></span>
+                        <span id="online-status-text">オンライン</span>
+                    </span>
+                </div>
+                <div class="app-header-right">
+                    <a href="./index.html" class="app-header-btn app-header-btn-white">← アプリへ戻る</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ガイド表紙 -->
+    <div class="guide-hero">
         <div class="logo-container">
             <img src="./icon.jpg" alt="大村市消防団">
         </div>
-        <h1>Link大村市消防団</h1>
+        <h1>Link 大村市消防団</h1>
         <p>多言語指差し救命アプリ - ご利用ガイド</p>
-    </header>
+    </div>
 
     <div class="container">
 
@@ -791,6 +927,25 @@
                 document.getElementById('android-steps').classList.add('active');
             }
         }
+
+        // オンライン・オフライン状態表示の同期
+        function updateOnlineStatus() {
+            const dot = document.getElementById('online-status-dot');
+            const text = document.getElementById('online-status-text');
+            if (!dot || !text) return;
+            if (navigator.onLine) {
+                dot.classList.remove('offline');
+                dot.classList.add('online');
+                text.textContent = 'オンライン';
+            } else {
+                dot.classList.remove('online');
+                dot.classList.add('offline');
+                text.textContent = 'オフライン';
+            }
+        }
+        window.addEventListener('online', updateOnlineStatus);
+        window.addEventListener('offline', updateOnlineStatus);
+        updateOnlineStatus();
     </script>
 </body>
 </html>

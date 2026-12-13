@@ -1,4 +1,4 @@
-const CACHE_NAME = 'link-omura-pwa-v50';
+const CACHE_NAME = 'link-omura-pwa-v51';
 const ASSETS_TO_CACHE = [
   './index.html',
   './manifest.json',
