@@ -1,6 +1,7 @@
-const CACHE_NAME = 'link-omura-pwa-v51';
+const CACHE_NAME = 'link-omura-pwa-v52';
 const ASSETS_TO_CACHE = [
   './index.html',
+  './tell-data.js',
   './manifest.json',
   './icon.jpg',
   './guide.html',

@@ -1346,6 +1346,138 @@
       .question-grid.cpr-mode {
         max-height: 60px;
       }
+
+      /* ----------------------------------------------------
+         6. [📢 伝える] タブ（パターンA：3グループ×6枚）用スタイル
+         ---------------------------------------------------- */
+      .category-tabs {
+        gap: 3px;
+        margin-bottom: 5px;
+      }
+      .tab-btn {
+        padding: 7px 2px;
+        font-size: 0.72rem;
+        gap: 2px;
+        white-space: nowrap;
+      }
+      #tab-tell.active {
+        background: linear-gradient(135deg, #0284c7, #0369a1);
+        color: #ffffff;
+      }
+
+      .tell-subtabs {
+        display: none;
+        gap: 4px;
+        margin-bottom: 4px;
+        flex-shrink: 0;
+      }
+      .tell-subtabs.visible {
+        display: flex;
+      }
+      .tell-subtab-btn {
+        flex: 1;
+        padding: 5px 4px;
+        border-radius: 7px;
+        font-size: 0.71rem;
+        font-weight: 800;
+        border: 1.5px solid rgba(255, 255, 255, 0.18);
+        background-color: #161616;
+        color: #cfd8dc;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.15s;
+      }
+      .tell-subtab-btn[data-group="calm"].active {
+        background: linear-gradient(135deg, #0284c7, #059669);
+        color: #ffffff;
+        border-color: #7dd3fc;
+      }
+      .tell-subtab-btn[data-group="evac"].active {
+        background: linear-gradient(135deg, #dc2626, #ea580c);
+        color: #ffffff;
+        border-color: #fde047;
+      }
+      .tell-subtab-btn[data-group="stay"].active {
+        background: linear-gradient(135deg, #ca8a04, #7c3aed);
+        color: #ffffff;
+        border-color: #fde047;
+      }
+
+      .tell-grid {
+        display: none;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5px;
+        margin-bottom: 5px;
+        flex: 0 0 auto;
+      }
+      .tell-grid.visible {
+        display: grid;
+      }
+      .tell-card {
+        height: 48px;
+        background-color: var(--color-card-団員);
+        border: 2px solid transparent;
+        border-left-width: 4px;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 3px 2px;
+        cursor: pointer;
+        text-align: center;
+        gap: 2px;
+        transition: all 0.15s;
+      }
+      .tell-card:active {
+        transform: scale(0.96);
+      }
+      .tell-card.active {
+        border-color: var(--color-warning) !important;
+        background-color: rgba(253, 216, 53, 0.18);
+        box-shadow: 0 0 8px rgba(253, 216, 53, 0.4);
+      }
+      .tell-card-icon {
+        font-size: 1.05rem;
+        line-height: 1;
+      }
+      .tell-card-title {
+        font-size: 0.67rem;
+        font-weight: 800;
+        color: #ffffff;
+        line-height: 1.15;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+      }
+
+      .tell-status-bar {
+        display: none;
+        background-color: #000000;
+        border-radius: 8px;
+        padding: 7px 10px;
+        min-height: 46px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        border-left: 5px solid #0284c7;
+      }
+      .tell-status-bar.visible {
+        display: flex;
+      }
+      .tell-status-summary {
+        font-size: 0.85rem;
+        font-weight: 900;
+        color: var(--color-warning);
+        flex: 1;
+        line-height: 1.25;
+      }
+
+      .foreigner-question-bubble.tell-urgent {
+        background: linear-gradient(135deg, #991b1b, #7f1d1d);
+        border: 2.5px solid var(--color-warning);
+      }
     </style>
 </head>
 <body>
@@ -1367,7 +1499,8 @@
         <nav id="header-nav-tabs" class="app-header-nav" aria-label="カテゴリ切替">
           <button class="app-header-nav-btn active" id="header-tab-fire" onclick="switchCategory('fire')">🚒 緊急</button>
           <button class="app-header-nav-btn" id="header-tab-admin" onclick="switchCategory('admin')">🏫 避難所</button>
-          <button class="app-header-nav-btn" id="header-tab-cpr" onclick="switchCategory('cpr')">❤️ 救命(試作)</button>
+          <button class="app-header-nav-btn" id="header-tab-tell" onclick="switchCategory('tell')">📢 伝える</button>
+          <button class="app-header-nav-btn" id="header-tab-cpr" onclick="switchCategory('cpr')">❤️ 救命</button>
         </nav>
 
         <!-- 右側アクションボタン -->
@@ -1795,8 +1928,19 @@
       <div class="category-tabs">
         <button class="tab-btn active" id="tab-fire" onclick="switchCategory('fire')">🚒 緊急</button>
         <button class="tab-btn" id="tab-admin" onclick="switchCategory('admin')">🏫 避難所</button>
-        <button class="tab-btn" id="tab-cpr" onclick="switchCategory('cpr')">❤️ 救命(試作)</button>
+        <button class="tab-btn" id="tab-tell" onclick="switchCategory('tell')">📢 伝える</button>
+        <button class="tab-btn" id="tab-cpr" onclick="switchCategory('cpr')">❤️ 救命</button>
       </div>
+
+      <!-- 伝える用：3グループ切替バー -->
+      <div class="tell-subtabs" id="tell-subtabs">
+        <button class="tell-subtab-btn active" data-group="calm" onclick="switchTellGroup('calm')">💙 安心・救急</button>
+        <button class="tell-subtab-btn" data-group="evac" onclick="switchTellGroup('evac')">🚨 緊急避難</button>
+        <button class="tell-subtab-btn" data-group="stay" onclick="switchTellGroup('stay')">🛡️ 安静・誘導</button>
+      </div>
+
+      <!-- 伝える用：カードグリッド（6枚×3グループ） -->
+      <div class="tell-grid" id="tell-grid"></div>
 
       <!-- 質問選択カード (消防・救急カテゴリ) -->
       <div class="question-grid" id="question-grid">
@@ -1943,6 +2087,15 @@
         </div>
       </div>
 
+      <!-- 伝える用ステータス・操作バー -->
+      <div class="tell-status-bar" id="tell-status-bar">
+        <div class="tell-status-summary" id="tell-status-summary">待機中（カードを押して伝える）</div>
+        <div class="action-btn-group">
+          <button class="reset-btn" style="background-color: #0284c7;" onclick="replayCurrentSpeech()">🔊 読上</button>
+          <button class="reset-btn" onclick="resetTellStatus()">クリア</button>
+        </div>
+      </div>
+
       <!-- 応答ログ表示 -->
       <div class="response-log-box" id="normal-response-log-box">
         <span class="response-log-label">相手の回答:</span>
@@ -2032,7 +2185,7 @@
   <script>
     // PWA強制キャッシュクリアロジック (v20)
     (function() {
-      const CURRENT_VERSION = 'link-omura-pwa-v51';
+      const CURRENT_VERSION = 'link-omura-pwa-v52';
       if (localStorage.getItem('app_pwa_version') !== CURRENT_VERSION) {
         if ('serviceWorker' in navigator) {
           navigator.serviceWorker.getRegistrations().then(registrations => {
@@ -4992,12 +5145,16 @@
 
     // 画面レンダリング
     function renderApp() {
+      if (currentCategory === 'tell') {
+        renderTellMode();
+        return;
+      }
       if (currentCategory === 'cpr') {
         renderCprMode();
         return;
       }
       const qBubble = document.querySelector('.foreigner-question-bubble');
-      if (qBubble) qBubble.classList.remove('cpr-danger');
+      if (qBubble) qBubble.classList.remove('cpr-danger', 'tell-urgent');
       const data = disasterData[currentQuestionIndex];
       const translation = data.translations[currentLanguage];
       const qTextElement = document.getElementById('foreign-question-text');
@@ -5170,18 +5327,29 @@
       document.getElementById('tab-fire').classList.toggle('active', category === 'fire');
       document.getElementById('tab-admin').classList.toggle('active', category === 'admin');
       document.getElementById('tab-cpr').classList.toggle('active', category === 'cpr');
+      const tellTab = document.getElementById('tab-tell');
+      if (tellTab) tellTab.classList.toggle('active', category === 'tell');
+      const tellSubtabs = document.getElementById('tell-subtabs');
+      const tellGrid = document.getElementById('tell-grid');
+      const tellStatusBar = document.getElementById('tell-status-bar');
       const qGrid = document.getElementById('question-grid');
       const cprPanel = document.getElementById('cpr-tools-panel');
       const cprStatusBar = document.getElementById('cpr-status-bar');
       const normalLogBox = document.getElementById('normal-response-log-box');
-      if (qGrid) qGrid.classList.toggle('cpr-mode', category === 'cpr');
+      if (qGrid) {
+        qGrid.classList.toggle('cpr-mode', category === 'cpr');
+        qGrid.style.display = category === 'tell' ? 'none' : 'grid';
+      }
+      if (tellSubtabs) tellSubtabs.classList.toggle('visible', category === 'tell');
+      if (tellGrid) tellGrid.classList.toggle('visible', category === 'tell');
+      if (tellStatusBar) tellStatusBar.classList.toggle('visible', category === 'tell');
       if (cprPanel) cprPanel.classList.toggle('visible', category === 'cpr');
-      ['fire', 'admin', 'cpr'].forEach(cat => {
+      ['fire', 'admin', 'tell', 'cpr'].forEach(cat => {
         const hTab = document.getElementById('header-tab-' + cat);
         if (hTab) hTab.classList.toggle('active', category === cat);
       });
       if (cprStatusBar) cprStatusBar.classList.toggle('visible', category === 'cpr');
-      if (normalLogBox) normalLogBox.style.display = category === 'cpr' ? 'none' : 'flex';
+      if (normalLogBox) normalLogBox.style.display = (category === 'cpr' || category === 'tell') ? 'none' : 'flex';
 
       // 質問カードの表示切り替え
       const cards = document.querySelectorAll('.question-card');
@@ -5194,6 +5362,12 @@
       });
 
       // カテゴリ切替後、そのカテゴリの最初の質問を自動選択する（消音）
+      if (category === 'tell') {
+        stopMetronome();
+        renderTellCards();
+        renderTellMode();
+        return;
+      }
       if (category === 'cpr') {
         selectCprCard(currentCprCardIndex, true);
         return;
@@ -5572,6 +5746,9 @@
     }
   </script>
 
+  <!-- [📢 伝える] タブ用データ（3グループ×6枚＝18フレーズ／全24ヶ国語） -->
+  <script src="./tell-data.js"></script>
+
   <!-- 多言語救命カード（試作）ロジック ＆ 全24ヶ国語データ -->
   <script>
     const CPR_LANG_CODE_MAP = {
@@ -5857,6 +6034,10 @@
 
     function replayCurrentSpeech() {
       triggerFeedback();
+      if (currentCategory === 'tell') {
+        speakTextByCurrentLang(getTellText(currentLanguage, currentTellId));
+        return;
+      }
       if (currentCategory !== 'cpr') {
         if (isDetailMode) {
           speakDetailQuestion();
@@ -6190,6 +6371,149 @@
       }
       const lamp = document.getElementById('metronome-lamp');
       if (lamp) lamp.classList.remove('beat');
+    }
+
+    // ----------------------------------------------------
+    // [📢 伝える] タブ制御ロジック（パターンA：3グループ×6枚）
+    // ----------------------------------------------------
+    let currentTellGroup = 'calm';
+    let currentTellId = 'calm_0';
+    let tellAckStatus = '待機中（カードを押して伝える）';
+
+    function getTellText(lang, itemId) {
+      if (typeof TELL_TRANSLATIONS === 'undefined') return '';
+      const dict = TELL_TRANSLATIONS[lang] || TELL_TRANSLATIONS['en'];
+      return (dict && dict[itemId]) || (TELL_TRANSLATIONS['ja'] && TELL_TRANSLATIONS['ja'][itemId]) || '';
+    }
+
+    function getTellUi(lang) {
+      if (typeof TELL_UI_TRANSLATIONS === 'undefined') {
+        return { okLabel: 'OK', okSub: 'OK ⚪', repeatLabel: 'Repeat', repeatSub: '🔊 ❓' };
+      }
+      return TELL_UI_TRANSLATIONS[lang] || TELL_UI_TRANSLATIONS['en'];
+    }
+
+    function getTellItemById(itemId) {
+      if (typeof TELL_ITEMS === 'undefined') return null;
+      return TELL_ITEMS.find(item => item.id === itemId) || TELL_ITEMS[0];
+    }
+
+    function switchTellGroup(groupKey) {
+      triggerFeedback();
+      currentTellGroup = groupKey;
+      document.querySelectorAll('.tell-subtab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-group') === groupKey);
+      });
+      if (typeof TELL_ITEMS !== 'undefined') {
+        const firstInGroup = TELL_ITEMS.find(item => item.group === groupKey);
+        if (firstInGroup) {
+          currentTellId = firstInGroup.id;
+        }
+      }
+      tellAckStatus = '待機中（カードを押して伝える）';
+      renderTellCards();
+      renderTellMode();
+    }
+
+    function renderTellCards() {
+      const grid = document.getElementById('tell-grid');
+      if (!grid || typeof TELL_ITEMS === 'undefined') return;
+      grid.innerHTML = '';
+
+      document.querySelectorAll('.tell-subtab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-group') === currentTellGroup);
+      });
+
+      const items = TELL_ITEMS.filter(item => item.group === currentTellGroup);
+      items.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'tell-card' + (item.id === currentTellId ? ' active' : '');
+        card.style.borderLeftColor = item.accent;
+        card.innerHTML = `<span class="tell-card-icon">${item.icon}</span><span class="tell-card-title">${item.title}</span>`;
+        card.onclick = () => selectTellItem(item.id);
+        grid.appendChild(card);
+      });
+    }
+
+    function selectTellItem(itemId) {
+      triggerFeedback();
+      currentTellId = itemId;
+      tellAckStatus = '表示中（相手の反応待ち）';
+      renderTellCards();
+      renderTellMode();
+      speakTextByCurrentLang(getTellText(currentLanguage, itemId));
+    }
+
+    function renderTellMode() {
+      const qTextElement = document.getElementById('foreign-question-text');
+      const qBubble = qTextElement ? qTextElement.parentElement : null;
+      const container = document.getElementById('answer-buttons-container');
+      const jpBox = document.getElementById('selected-question-jp-box');
+      const statusSummary = document.getElementById('tell-status-summary');
+      const item = getTellItemById(currentTellId);
+      if (!qTextElement || !container || !item) return;
+
+      const translatedText = getTellText(currentLanguage, currentTellId);
+      const jaText = getTellText('ja', currentTellId);
+      const ui = getTellUi(currentLanguage);
+
+      qTextElement.textContent = translatedText;
+      if (qBubble) {
+        qBubble.classList.remove('cpr-danger');
+        qBubble.classList.toggle('tell-urgent', !!item.urgent);
+      }
+      if (jpBox) {
+        jpBox.textContent = '伝える: ' + jaText;
+      }
+      if (statusSummary) {
+        statusSummary.textContent = tellAckStatus;
+      }
+
+      container.innerHTML = '';
+      container.className = 'answer-grid';
+
+      const btnOk = document.createElement('button');
+      btnOk.className = 'answer-btn btn-safe';
+      btnOk.innerHTML = `<span>${ui.okLabel}</span><span class="answer-btn-sub">${ui.okSub}</span>`;
+      btnOk.onclick = () => handleTellAck('ok');
+      container.appendChild(btnOk);
+
+      const btnRepeat = document.createElement('button');
+      btnRepeat.className = 'answer-btn btn-no';
+      btnRepeat.style.background = 'linear-gradient(135deg, #d97706, #92400e)';
+      btnRepeat.innerHTML = `<span>${ui.repeatLabel}</span><span class="answer-btn-sub">${ui.repeatSub}</span>`;
+      btnRepeat.onclick = () => handleTellAck('repeat');
+      container.appendChild(btnRepeat);
+
+      if (qBubble) {
+        qBubble.classList.remove('pulse');
+        void qBubble.offsetWidth;
+        qBubble.classList.add('pulse');
+      }
+    }
+
+    function handleTellAck(type) {
+      triggerFeedback();
+      const statusSummary = document.getElementById('tell-status-summary');
+      if (type === 'ok') {
+        tellAckStatus = '✅ 相手：わかりました（OK）';
+      } else {
+        tellAckStatus = '❓ 相手：もう一度（再読み上げ中）';
+        speakTextByCurrentLang(getTellText(currentLanguage, currentTellId));
+      }
+      if (statusSummary) {
+        statusSummary.textContent = tellAckStatus;
+        statusSummary.classList.remove('pulse');
+        void statusSummary.offsetWidth;
+        statusSummary.classList.add('pulse');
+      }
+    }
+
+    function resetTellStatus() {
+      triggerFeedback();
+      tellAckStatus = '待機中（カードを押して伝える）';
+      const statusSummary = document.getElementById('tell-status-summary');
+      if (statusSummary) statusSummary.textContent = tellAckStatus;
     }
   </script>
 
